@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#1a56db">
+<title>YATRA MATE — Travel Booking Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+/* ════════════════════════════════
+   GLOBAL RESET & VARIABLES
+════════════════════════════════ */
+:root {
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --blue-900: #1e3a8a;
+  --navy:     #0f172a;
+  --white:    #ffffff;
+  --gray-50:  #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --green:    #10b981;
+  --red:      #ef4444;
+  --amber:    #f59e0b;
+  --shadow-sm: 0 1px 3px rgba(15,23,42,.08), 0 1px 2px rgba(15,23,42,.06);
+  --shadow:    0 4px 16px rgba(15,23,42,.1), 0 2px 6px rgba(15,23,42,.06);
+  --shadow-lg: 0 20px 48px rgba(15,23,42,.15), 0 8px 20px rgba(15,23,42,.08);
+  --shadow-blue: 0 8px 32px rgba(37,99,235,.25);
+  --border: 1.5px solid rgba(15,23,42,.12);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --transition: all .2s cubic-bezier(.4,0,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--gray-50);
+  color: var(--navy);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+input, select, textarea, button { font-family: var(--font-body); }
+button { cursor: pointer; }
+a { text-decoration: none; color: inherit; }
+
+/* ════════════════════════════════
+   SCROLLBAR
+════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--gray-100); }
+::-webkit-scrollbar-thumb { background: var(--blue-300); border-radius: 3px; }
+
+/* ════════════════════════════════
+   LAYOUT
+════════════════════════════════ */
+#root { min-height: 100vh; }
+.app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ════════════════════════════════
+   NAVBAR
+════════════════════════════════ */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 66px;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(16px);
+  border-bottom: var(--border);
+  box-shadow: 0 2px 12px rgba(15,23,42,.07);
+  display: flex; align-items: center; padding: 0 24px;
+}
+.navbar-inner {
+  max-width: 1280px; width: 100%; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-size: 1.35rem; font-weight: 800;
+  color: var(--blue-700); letter-spacing: -0.5px; cursor: pointer;
+}
+.brand-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-800));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; box-shadow: var(--shadow-blue);
+  flex-shrink: 0;
+}
+.brand span { color: var(--blue-400); }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-link {
+  padding: 7px 14px; border-radius: 8px; font-size: .85rem; font-weight: 600;
+  color: var(--gray-600); background: none; border: none;
+  transition: var(--transition); cursor: pointer; white-space: nowrap;
+}
+.nav-link:hover { background: var(--blue-50); color: var(--blue-600); }
+.nav-link.active { background: var(--blue-100); color: var(--blue-700); }
+.nav-divider { width: 1px; height: 20px; background: var(--gray-200); margin: 0 6px; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+  color: white; border: none; padding: 9px 20px; border-radius: 10px;
+  font-weight: 700; font-size: .85rem; cursor: pointer;
+  box-shadow: var(--shadow-blue); transition: var(--transition);
+  white-space: nowrap;
+}
+.btn-primary:hover { background: linear-gradient(135deg, var(--blue-700), var(--blue-800)); transform: translateY(-1px); box-shadow: 0 10px 36px rgba(37,99,235,.3); }
+.btn-primary:active { transform: translateY(0); }
+.btn-outline {
+  background: white; color: var(--blue-700); border: 1.5px solid var(--blue-300);
+  padding: 8px 20px; border-radius: 10px; font-weight: 700; font-size: .85rem;
+  cursor: pointer; transition: var(--transition); white-space: nowrap;
+}
+.btn-outline:hover { background: var(--blue-50); border-color: var(--blue-500); }
+.user-badge {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 50px; background: var(--blue-50);
+  border: 1.5px solid var(--blue-200); cursor: pointer; transition: var(--transition);
+}
+.user-badge:hover { background: var(--blue-100); }
+.user-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+  color: white; display: flex; align-items: center; justify-content: center;
+  font-size: .72rem; font-weight: 800; flex-shrink: 0;
+}
+.user-name { font-size: .82rem; font-weight: 700; color: var(--blue-800); }
+.mob-menu-btn {
+  display: none; background: none; border: 1.5px solid var(--gray-200);
+  border-radius: 8px; padding: 6px 10px; color: var(--gray-600); font-size: 1.2rem;
+}
+.mob-drawer {
+  display: none; position: fixed; inset: 0; z-index: 300;
+}
+.mob-drawer.open { display: block; }
+.mob-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,.5); }
+.mob-panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 72%; max-width: 280px;
+  background: white; border-left: var(--border);
+  padding: 20px 16px; display: flex; flex-direction: column; gap: 4px;
+  transform: translateX(100%); transition: transform .3s ease;
+  box-shadow: var(--shadow-lg);
+}
+.mob-drawer.open .mob-panel { transform: translateX(0); }
+.mob-close { align-self: flex-end; background: var(--gray-100); border: none; border-radius: 8px; padding: 8px 12px; font-size: .9rem; color: var(--gray-600); margin-bottom: 8px; }
+.mob-nav-link {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+  border-radius: 10px; color: var(--gray-600); font-weight: 600; font-size: .92rem;
+  background: none; border: none; width: 100%; text-align: left; cursor: pointer; transition: var(--transition);
+}
+.mob-nav-link:hover, .mob-nav-link.active { background: var(--blue-50); color: var(--blue-700); }
+
+/* Bottom Tabs (Mobile) */
+.bottom-tabs {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: white; border-top: var(--border);
+  padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 16px rgba(15,23,42,.08);
+}
+.tab-row { display: flex; justify-content: space-around; }
+.tab-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 6px 4px; background: none; border: none; color: var(--gray-400);
+  font-size: .58rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; cursor: pointer;
+  transition: var(--transition);
+}
+.tab-btn.active { color: var(--blue-600); }
+.tab-icon { font-size: 1.2rem; line-height: 1; }
+
+/* ════════════════════════════════
+   PAGE WRAPPER
+════════════════════════════════ */
+.page-wrap { padding-top: 66px; flex: 1; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+/* ════════════════════════════════
+   HERO
+════════════════════════════════ */
+.hero {
+  background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 60%, var(--blue-500) 100%);
+  min-height: calc(100vh - 66px); display: flex; align-items: center;
+  position: relative; overflow: hidden;
+}
+.hero-bg-circles {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.hero-circle {
+  position: absolute; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.08);
+}
+.hero-content { position: relative; z-index: 2; padding: 60px 24px; max-width: 1280px; margin: 0 auto; width: 100%; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: var(--blue-200); padding: 6px 14px; border-radius: 50px;
+  font-size: .75rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: var(--font-display); font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 800; color: white; line-height: 1.1;
+  margin-bottom: 18px; letter-spacing: -1px;
+}
+.hero h1 em { font-style: normal; color: var(--blue-300); }
+.hero p { color: var(--blue-100); font-size: clamp(.95rem, 2vw, 1.1rem); line-height: 1.7; max-width: 500px; margin-bottom: 36px; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-hero-primary {
+  background: white; color: var(--blue-800); border: none; padding: 14px 28px;
+  border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer;
+  box-shadow: 0 8px 28px rgba(255,255,255,.25); transition: var(--transition);
+}
+.btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(255,255,255,.3); }
+.btn-hero-outline {
+  background: rgba(255,255,255,.12); color: white; border: 1.5px solid rgba(255,255,255,.3);
+  padding: 13px 28px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer;
+  transition: var(--transition);
+}
+.btn-hero-outline:hover { background: rgba(255,255,255,.2); }
+.hero-stats { display: flex; gap: 40px; margin-top: 56px; flex-wrap: wrap; }
+.hero-stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: white; }
+.hero-stat-lbl { color: var(--blue-200); font-size: .8rem; margin-top: 2px; }
+
+/* Search card */
+.search-card {
+  background: white; border-radius: var(--radius-lg); padding: 28px;
+  box-shadow: var(--shadow-lg); border: var(--border);
+  max-width: 520px; margin-top: 32px;
+}
+.search-card h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; color: var(--navy); }
+.search-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full { grid-column: 1/-1; }
+.form-label { font-size: .72rem; font-weight: 800; color: var(--gray-500); text-transform: uppercase; letter-spacing: .5px; }
+.form-control {
+  background: var(--gray-50); border: 1.5px solid var(--gray-200); border-radius: 10px;
+  padding: 10px 13px; color: var(--navy); font-size: .9rem; outline: none;
+  transition: var(--transition); width: 100%; -webkit-appearance: none;
+}
+.form-control:focus { border-color: var(--blue-400); box-shadow: 0 0 0 3px rgba(37,99,235,.1); background: white; }
+.form-control.error { border-color: var(--red); }
+
+/* ════════════════════════════════
+   SECTION
+════════════════════════════════ */
+.section { padding: 72px 0; }
+.section-sm { padding: 48px 0; }
+.section-header { margin-bottom: 40px; }
+.section-eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--blue-500); margin-bottom: 8px; }
+.section-title { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; color: var(--navy); letter-spacing: -0.5px; }
+.section-subtitle { color: var(--gray-500); font-size: .95rem; line-height: 1.6; margin-top: 10px; max-width: 500px; }
+
+/* ════════════════════════════════
+   CARDS
+════════════════════════════════ */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+.card {
+  background: white; border-radius: var(--radius); border: var(--border);
+  box-shadow: var(--shadow-sm); overflow: hidden; transition: var(--transition);
+}
+.card:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: var(--blue-200); }
+.card-img {
+  height: 180px; display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; position: relative;
+  background: linear-gradient(135deg, var(--blue-50), var(--blue-100));
+}
+.card-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--blue-600); color: white; padding: 3px 10px;
+  border-radius: 50px; font-size: .67rem; font-weight: 800; letter-spacing: .5px;
+}
+.card-body { padding: 20px; }
+.card-category { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--blue-500); margin-bottom: 6px; }
+.card-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; line-height: 1.3; }
+.card-desc { color: var(--gray-500); font-size: .83rem; line-height: 1.6; margin-bottom: 14px; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; }
+.card-price { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--blue-700); }
+.card-price-lbl { color: var(--gray-400); font-size: .72rem; margin-left: 2px; }
+
+/* ════════════════════════════════
+   BUTTONS
+════════════════════════════════ */
+.btn-sm { padding: 7px 14px; font-size: .78rem; font-weight: 700; border-radius: 8px; cursor: pointer; transition: var(--transition); border: none; }
+.btn-blue { background: var(--blue-600); color: white; }
+.btn-blue:hover { background: var(--blue-700); }
+.btn-blue-outline { background: transparent; color: var(--blue-600); border: 1.5px solid var(--blue-300); }
+.btn-blue-outline:hover { background: var(--blue-50); }
+.btn-red { background: var(--red); color: white; }
+.btn-red:hover { background: #dc2626; }
+.btn-red-outline { background: transparent; color: var(--red); border: 1.5px solid #fca5a5; }
+.btn-red-outline:hover { background: #fef2f2; }
+.btn-green { background: var(--green); color: white; }
+.btn-green:hover { background: #059669; }
+.btn-gray { background: var(--gray-100); color: var(--gray-700); border: 1.5px solid var(--gray-200); }
+.btn-gray:hover { background: var(--gray-200); }
+.btn-full { width: 100%; padding: 13px; font-size: .95rem; font-weight: 800; border-radius: 12px; }
+
+/* ════════════════════════════════
+   BADGES / STATUS
+════════════════════════════════ */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 50px; font-size: .68rem; font-weight: 800; letter-spacing: .3px; }
+.badge-blue { background: var(--blue-100); color: var(--blue-700); }
+.badge-green { background: #d1fae5; color: #065f46; }
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-amber { background: #fef3c7; color: #92400e; }
+.badge-gray { background: var(--gray-100); color: var(--gray-700); }
+
+/* ════════════════════════════════
+   MODAL
+════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(15,23,42,.6); z-index: 500;
+  display: flex; align-items: flex-end; justify-content: center; padding: 0;
+  backdrop-filter: blur(4px);
+}
+.modal-box {
+  background: white; border-radius: 20px 20px 0 0; width: 100%; max-width: 600px;
+  max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+  animation: slideUp .28s cubic-bezier(.4,0,.2,1);
+}
+@keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-pull { width: 36px; height: 4px; background: var(--gray-200); border-radius: 2px; margin: 12px auto 4px; }
+.modal-header { padding: 16px 24px; border-bottom: var(--border); display: flex; align-items: center; justify-content: space-between; }
+.modal-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+.modal-close { background: var(--gray-100); border: none; border-radius: 8px; padding: 6px 10px; font-size: .9rem; color: var(--gray-500); cursor: pointer; }
+.modal-body { padding: 24px; }
+
+/* Desktop modal centered */
+@media(min-width:640px) {
+  .modal-overlay { align-items: center; padding: 24px; }
+  .modal-box { border-radius: var(--radius-lg); max-height: 85vh; }
+  @keyframes slideUp { from { transform: scale(.94) translateY(12px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+}
+
+/* ════════════════════════════════
+   AUTH PAGE
+════════════════════════════════ */
+.auth-page {
+  min-height: calc(100vh - 66px); display: flex; align-items: center; justify-content: center;
+  padding: 32px 20px; background: linear-gradient(160deg, var(--blue-50) 0%, white 50%, var(--blue-50) 100%);
+}
+.auth-card {
+  background: white; border-radius: var(--radius-lg); border: var(--border);
+  box-shadow: var(--shadow-lg); padding: 40px 36px; width: 100%; max-width: 440px;
+}
+.auth-logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--blue-700); text-align: center; margin-bottom: 8px; }
+.auth-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--navy); text-align: center; margin-bottom: 6px; }
+.auth-subtitle { color: var(--gray-500); font-size: .88rem; text-align: center; margin-bottom: 28px; }
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
+.auth-divider-line { flex: 1; height: 1px; background: var(--gray-200); }
+.auth-divider-text { color: var(--gray-400); font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.auth-footer { text-align: center; color: var(--gray-500); font-size: .85rem; margin-top: 20px; }
+.auth-link { color: var(--blue-600); font-weight: 700; cursor: pointer; }
+.auth-link:hover { color: var(--blue-800); text-decoration: underline; }
+
+/* ════════════════════════════════
+   DASHBOARD
+════════════════════════════════ */
+.dashboard-page { padding: 80px 0 60px; }
+.dash-header { margin-bottom: 28px; }
+.dash-title { font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; color: var(--navy); }
+.dash-sub { color: var(--gray-500); font-size: .88rem; margin-top: 4px; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.stat-card {
+  background: white; border-radius: var(--radius); border: var(--border);
+  box-shadow: var(--shadow-sm); padding: 20px; transition: var(--transition);
+}
+.stat-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.stat-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.stat-card-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+.stat-icon-blue { background: var(--blue-100); }
+.stat-icon-green { background: #d1fae5; }
+.stat-icon-amber { background: #fef3c7; }
+.stat-icon-red { background: #fee2e2; }
+.stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--navy); }
+.stat-label { color: var(--gray-500); font-size: .8rem; margin-top: 3px; }
+
+/* Table */
+.table-card { background: white; border-radius: var(--radius); border: var(--border); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 24px; }
+.table-card-header { padding: 16px 20px; border-bottom: var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.table-card-title { font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--navy); }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; min-width: 600px; }
+th { background: var(--gray-50); color: var(--gray-500); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding: 10px 16px; text-align: left; border-bottom: var(--border); white-space: nowrap; }
+td { padding: 13px 16px; border-bottom: 1px solid var(--gray-100); font-size: .85rem; color: var(--gray-700); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--blue-50); }
+.td-bold { font-weight: 700; color: var(--navy); }
+.action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Sidebar (Admin) */
+.admin-layout { display: flex; gap: 0; min-height: calc(100vh - 66px); }
+.admin-sidebar {
+  width: 240px; flex-shrink: 0; background: white; border-right: var(--border);
+  padding: 24px 12px; position: sticky; top: 66px; height: calc(100vh - 66px);
+  overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
+}
+.sidebar-section-label { font-size: .65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-400); padding: 8px 12px 4px; margin-top: 8px; }
+.sidebar-link {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px;
+  color: var(--gray-600); font-weight: 600; font-size: .87rem;
+  background: none; border: none; width: 100%; text-align: left; cursor: pointer; transition: var(--transition);
+}
+.sidebar-link:hover { background: var(--blue-50); color: var(--blue-700); }
+.sidebar-link.active { background: var(--blue-100); color: var(--blue-700); }
+.sidebar-icon { font-size: 1rem; width: 20px; text-align: center; flex-shrink: 0; }
+.admin-main { flex: 1; padding: 32px 28px; min-width: 0; overflow-x: hidden; }
+
+/* ════════════════════════════════
+   BOOKING PAGE
+════════════════════════════════ */
+.booking-page { padding: 80px 0 60px; }
+.booking-layout { display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start; }
+.booking-summary {
+  background: white; border: var(--border); border-radius: var(--radius); padding: 24px;
+  box-shadow: var(--shadow-sm); position: sticky; top: 86px;
+}
+.sum-title { font-family: var(--font-display); font-size: 1rem; font-weight: 800; margin-bottom: 16px; color: var(--navy); }
+.sum-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: .85rem; }
+.sum-row-lbl { color: var(--gray-500); }
+.sum-row-val { font-weight: 700; color: var(--navy); }
+.sum-divider { border: none; border-top: 1px solid var(--gray-100); margin: 14px 0; }
+.sum-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.05rem; }
+.sum-total-price { color: var(--blue-700); font-family: var(--font-display); font-size: 1.3rem; }
+
+/* ════════════════════════════════
+   HISTORY PAGE
+════════════════════════════════ */
+.history-page { padding: 80px 0 100px; }
+.bk-card {
+  background: white; border: var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); padding: 20px; margin-bottom: 14px;
+  transition: var(--transition); display: flex; gap: 16px; align-items: flex-start;
+}
+.bk-card:hover { box-shadow: var(--shadow); border-color: var(--blue-200); }
+.bk-icon { font-size: 2rem; width: 56px; height: 56px; border-radius: 12px; background: var(--blue-50); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.bk-info { flex: 1; min-width: 0; }
+.bk-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
+.bk-meta { color: var(--gray-500); font-size: .8rem; margin-bottom: 8px; line-height: 1.5; }
+.bk-price { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: var(--blue-700); }
+.bk-ref { color: var(--gray-400); font-size: .72rem; font-weight: 600; margin-top: 2px; }
+
+/* ════════════════════════════════
+   TOAST
+════════════════════════════════ */
+.toast-container { position: fixed; top: 80px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast {
+  background: white; border: var(--border); border-radius: 12px; padding: 13px 18px;
+  box-shadow: var(--shadow-lg); font-size: .85rem; font-weight: 600; color: var(--navy);
+  display: flex; align-items: center; gap: 9px; min-width: 260px; max-width: 360px;
+  animation: toastIn .3s cubic-bezier(.4,0,.2,1); pointer-events: all;
+  border-left: 4px solid var(--blue-500);
+}
+.toast.success { border-left-color: var(--green); }
+.toast.error { border-left-color: var(--red); }
+.toast.warning { border-left-color: var(--amber); }
+@keyframes toastIn { from { transform: translateX(110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* ════════════════════════════════
+   SEARCH & FILTER BAR
+════════════════════════════════ */
+.filter-bar {
+  background: white; border: var(--border); border-radius: var(--radius); padding: 16px 20px;
+  margin-bottom: 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+.search-input-wrap { flex: 1; min-width: 200px; position: relative; }
+.search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: .9rem; color: var(--gray-400); }
+.search-input {
+  background: var(--gray-50); border: 1.5px solid var(--gray-200); border-radius: 9px;
+  padding: 9px 12px 9px 33px; width: 100%; font-size: .87rem; outline: none;
+  color: var(--navy); transition: var(--transition);
+}
+.search-input:focus { border-color: var(--blue-400); background: white; box-shadow: 0 0 0 3px rgba(37,99,235,.08); }
+.filter-chip { padding: 7px 14px; border-radius: 50px; font-size: .78rem; font-weight: 700; border: 1.5px solid var(--gray-200); background: white; color: var(--gray-600); cursor: pointer; transition: var(--transition); white-space: nowrap; flex-shrink: 0; }
+.filter-chip.active { background: var(--blue-600); color: white; border-color: var(--blue-600); }
+.filter-chip:hover:not(.active) { border-color: var(--blue-300); color: var(--blue-600); background: var(--blue-50); }
+
+/* ════════════════════════════════
+   CALENDAR VIEW
+════════════════════════════════ */
+.calendar-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+  margin-top: 12px;
+}
+.cal-day-hdr { font-size: .7rem; font-weight: 800; text-align: center; color: var(--gray-400); padding: 8px 4px; }
+.cal-day {
+  aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: .82rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+  border: 1px solid transparent; position: relative;
+}
+.cal-day:hover { background: var(--blue-50); border-color: var(--blue-200); }
+.cal-day.today { background: var(--blue-600); color: white; font-weight: 800; }
+.cal-day.has-booking::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--blue-400); position: absolute; bottom: 4px; }
+.cal-day.today.has-booking::after { background: white; }
+.cal-day.other-month { color: var(--gray-300); }
+.cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.cal-nav-title { font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--navy); }
+.cal-nav-btn { background: var(--gray-100); border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; color: var(--gray-600); transition: var(--transition); }
+.cal-nav-btn:hover { background: var(--blue-100); color: var(--blue-700); }
+
+/* ════════════════════════════════
+   DARK MODE
+════════════════════════════════ */
+.dark {
+  --gray-50: #0f172a;
+  --gray-100: #1e293b;
+  --gray-200: #334155;
+  --gray-300: #475569;
+  --gray-400: #64748b;
+  --gray-500: #94a3b8;
+  --gray-600: #cbd5e1;
+  --gray-700: #e2e8f0;
+  --gray-800: #f1f5f9;
+  --navy: #f1f5f9;
+  --white: #1e293b;
+  --border: 1.5px solid rgba(255,255,255,.08);
+}
+.dark body { background: #0f172a; }
+.dark .navbar { background: rgba(15,23,42,.95); border-bottom-color: rgba(255,255,255,.08); }
+.dark .card, .dark .auth-card, .dark .booking-summary, .dark .table-card, .dark .filter-bar, .dark .stat-card, .dark .bk-card { background: #1e293b; border-color: rgba(255,255,255,.08); }
+.dark .form-control, .dark .search-input { background: #0f172a; border-color: rgba(255,255,255,.12); color: #f1f5f9; }
+.dark th { background: #0f172a; }
+.dark tr:hover td { background: rgba(37,99,235,.1); }
+.dark .admin-sidebar { background: #1e293b; border-right-color: rgba(255,255,255,.08); }
+.dark .bottom-tabs { background: #1e293b; border-top-color: rgba(255,255,255,.08); }
+.dark .toast { background: #1e293b; border-color: rgba(255,255,255,.1); color: #f1f5f9; }
+.dark .modal-box { background: #1e293b; }
+.dark .mob-panel { background: #1e293b; }
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media(max-width:1024px) {
+  .admin-sidebar { width: 200px; }
+  .booking-layout { grid-template-columns: 1fr; }
+  .booking-summary { position: static; }
+}
+@media(max-width:768px) {
+  .nav-links, .btn-reserve { display: none; }
+  .mob-menu-btn { display: flex; align-items: center; }
+  .bottom-tabs { display: block; }
+  .page-wrap { padding-bottom: 68px; }
+  .admin-layout { flex-direction: column; }
+  .admin-sidebar { width: 100%; height: auto; position: static; flex-direction: row; overflow-x: auto; padding: 8px; flex-wrap: nowrap; border-right: none; border-bottom: var(--border); }
+  .admin-sidebar .sidebar-section-label { display: none; }
+  .sidebar-link { flex-shrink: 0; }
+  .admin-main { padding: 16px; }
+  .section { padding: 48px 0; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .auth-card { padding: 28px 20px; }
+  .search-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+  .container { padding: 0 16px; }
+}
+@media(max-width:480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .bk-card { flex-direction: column; }
+}
+
+/* Empty state */
+.empty-state { text-align: center; padding: 60px 20px; }
+.empty-icon { font-size: 3rem; margin-bottom: 14px; }
+.empty-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--gray-600); margin-bottom: 7px; }
+.empty-desc { color: var(--gray-400); font-size: .88rem; margin-bottom: 20px; }
+
+/* Progress steps */
+.steps { display: flex; align-items: center; gap: 0; margin-bottom: 28px; overflow-x: auto; }
+.step { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 80px; }
+.step-circle { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 800; margin-bottom: 6px; flex-shrink: 0; transition: var(--transition); }
+.step-line { flex: 1; height: 2px; background: var(--gray-200); margin-bottom: 22px; min-width: 20px; }
+.step-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--gray-400); }
+.step-row { display: flex; align-items: center; width: 100%; }
+.step.done .step-circle { background: var(--green); color: white; }
+.step.active .step-circle { background: var(--blue-600); color: white; box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
+.step.upcoming .step-circle { background: var(--gray-100); color: var(--gray-400); }
+.step.done .step-line { background: var(--green); }
+.step.active .step-line { background: linear-gradient(90deg, var(--blue-500), var(--gray-200)); }
+
+/* Rating stars */
+.stars { color: #f59e0b; font-size: .9rem; letter-spacing: 1px; }
+
+/* Dark mode toggle */
+.dark-toggle { background: var(--gray-100); border: var(--border); border-radius: 50px; padding: 5px 10px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: .78rem; font-weight: 700; color: var(--gray-600); transition: var(--transition); }
+.dark-toggle:hover { background: var(--blue-50); color: var(--blue-600); border-color: var(--blue-200); }
+
+/* Info card */
+.info-card { background: var(--blue-50); border: 1.5px solid var(--blue-200); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; gap: 10px; align-items: flex-start; }
+.info-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+.info-text { font-size: .83rem; color: var(--blue-800); line-height: 1.5; }
+
+/* Feature list */
+.feature-list { display: flex; flex-direction: column; gap: 10px; }
+.feature-item { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: var(--gray-600); }
+.feature-check { width: 20px; height: 20px; border-radius: 50%; background: var(--blue-100); color: var(--blue-600); display: flex; align-items: center; justify-content: center; font-size: .65rem; font-weight: 900; flex-shrink: 0; }
+
+/* Skeleton loader */
+.skeleton { background: linear-gradient(90deg, var(--gray-100) 0%, var(--gray-200) 50%, var(--gray-100) 100%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useCallback, useRef, createContext, useContext } = React;
+
+// ══════════════════════════════════════
+//   IN-BROWSER BACKEND (JWT simulation)
+// ══════════════════════════════════════
+const btoa2 = (str) => btoa(unescape(encodeURIComponent(str)));
+const atob2 = (str) => decodeURIComponent(escape(atob(str)));
+
+const makeJWT = (payload) => {
+  const header = btoa2(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+  const body = btoa2(JSON.stringify({ ...payload, exp: Date.now() + 86400000 }));
+  const sig = btoa2(`ym_secret_${JSON.stringify(payload)}`);
+  return `${header}.${body}.${sig}`;
+};
+const decodeJWT = (token) => {
+  try { return JSON.parse(atob2(token.split('.')[1])); }
+  catch { return null; }
+};
+const verifyJWT = (token) => {
+  const d = decodeJWT(token);
+  return d && d.exp > Date.now() ? d : null;
+};
+const hashPwd = (pwd) => btoa2(pwd + '_ym_hash_salt');
+const checkPwd = (pwd, hash) => hashPwd(pwd) === hash;
+
+// DB
+let DB = {
+  users: [
+    { id: 'u1', name: 'Rahul Sharma', email: 'rahul@example.com', phone: '9876543210', password: hashPwd('password123'), role: 'user', createdAt: '2025-01-10', active: true },
+    { id: 'u2', name: 'Priya Singh', email: 'priya@example.com', phone: '9876500001', password: hashPwd('pass123'), role: 'user', createdAt: '2025-02-14', active: true },
+  ],
+  admins: [
+    { id: 'a1', name: 'Admin User', email: 'admin@yatramate.com', phone: '9000000001', password: hashPwd('admin123'), role: 'admin', createdAt: '2025-01-01', active: true },
+  ],
+  services: [
+    { id: 's1', name: 'Deluxe Hotel Room', category: 'hotel', price: 4500, unit: '/night', description: 'Spacious deluxe room with king-size bed, AC, flat-screen TV, and complimentary breakfast.', capacity: 2, duration: null, emoji: '🏨', rating: 4.8, reviews: 312, available: true, createdAt: '2025-01-05' },
+    { id: 's2', name: 'Beach Resort Villa', category: 'resort', price: 12000, unit: '/night', description: 'Private beachfront villa with private pool, butler service, and stunning ocean views.', capacity: 4, duration: null, emoji: '🏖️', rating: 4.9, reviews: 198, available: true, createdAt: '2025-01-05' },
+    { id: 's3', name: 'Mountain Trek Experience', category: 'adventure', price: 3200, unit: '/person', description: 'Guided 2-day mountain trekking with camping equipment, meals, and expert guides.', capacity: 10, duration: '2 days', emoji: '⛰️', rating: 4.7, reviews: 145, available: true, createdAt: '2025-01-08' },
+    { id: 's4', name: 'City Tour Package', category: 'tour', price: 1800, unit: '/person', description: 'Explore top landmarks with a professional guide. Includes transport and lunch.', capacity: 15, duration: '8 hours', emoji: '🏛️', rating: 4.6, reviews: 287, available: true, createdAt: '2025-01-10' },
+    { id: 's5', name: 'Spa & Wellness Retreat', category: 'wellness', price: 2500, unit: '/person', description: 'Full-day spa experience including massages, facials, steam bath, and healthy meals.', capacity: 5, duration: '6 hours', emoji: '💆', rating: 4.9, reviews: 421, available: true, createdAt: '2025-01-12' },
+    { id: 's6', name: 'Heritage Haveli Stay', category: 'hotel', price: 6800, unit: '/night', description: 'Stay in a restored 18th-century haveli with cultural performances and authentic cuisine.', capacity: 2, duration: null, emoji: '🏰', rating: 4.8, reviews: 156, available: true, createdAt: '2025-01-15' },
+  ],
+  bookings: [
+    { id: 'b1', userId: 'u1', serviceId: 's1', serviceName: 'Deluxe Hotel Room', date: '2026-03-15', time: '14:00', guests: 2, total: 4500, status: 'confirmed', createdAt: '2026-02-20', notes: 'Late check-in requested', ref: 'YM-001' },
+    { id: 'b2', userId: 'u1', serviceId: 's3', serviceName: 'Mountain Trek Experience', date: '2026-04-01', time: '06:00', guests: 2, total: 6400, status: 'pending', createdAt: '2026-02-22', notes: '', ref: 'YM-002' },
+    { id: 'b3', userId: 'u2', serviceId: 's5', serviceName: 'Spa & Wellness Retreat', date: '2026-03-20', time: '10:00', guests: 1, total: 2500, status: 'confirmed', createdAt: '2026-02-21', notes: 'Prefer female therapist', ref: 'YM-003' },
+    { id: 'b4', userId: 'u2', serviceId: 's2', serviceName: 'Beach Resort Villa', date: '2026-05-10', time: '12:00', guests: 3, total: 36000, status: 'rejected', createdAt: '2026-02-18', notes: '', ref: 'YM-004' },
+  ],
+};
+
+let nextId = { u: 10, s: 10, b: 10 };
+const genId = (prefix) => `${prefix}${++nextId[prefix[0]]}`;
+const genRef = () => 'YM-' + Math.random().toString(36).substr(2, 5).toUpperCase();
+
+// API simulation
+const API = {
+  register: (data) => {
+    if (DB.users.find(u => u.email === data.email) || DB.admins.find(a => a.email === data.email))
+      return { ok: false, msg: 'Email already registered.' };
+    const user = { id: genId('u'), ...data, password: hashPwd(data.password), role: 'user', createdAt: new Date().toISOString().split('T')[0], active: true };
+    DB.users.push(user);
+    const token = makeJWT({ id: user.id, role: 'user', name: user.name, email: user.email });
+    return { ok: true, token, user: { id: user.id, name: user.name, email: user.email, phone: user.phone, role: 'user' } };
+  },
+  registerAdmin: (data) => {
+    if (DB.admins.find(a => a.email === data.email) || DB.users.find(u => u.email === data.email))
+      return { ok: false, msg: 'Email already registered.' };
+    const admin = { id: genId('a'), ...data, password: hashPwd(data.password), role: 'admin', createdAt: new Date().toISOString().split('T')[0], active: true };
+    DB.admins.push(admin);
+    const token = makeJWT({ id: admin.id, role: 'admin', name: admin.name, email: admin.email });
+    return { ok: true, token, user: { id: admin.id, name: admin.name, email: admin.email, phone: admin.phone, role: 'admin' } };
+  },
+  login: (email, password) => {
+    const user = DB.users.find(u => u.email === email);
+    if (!user || !checkPwd(password, user.password)) return { ok: false, msg: 'Invalid email or password.' };
+    if (!user.active) return { ok: false, msg: 'Account is deactivated.' };
+    const token = makeJWT({ id: user.id, role: 'user', name: user.name, email: user.email });
+    return { ok: true, token, user: { id: user.id, name: user.name, email: user.email, phone: user.phone, role: 'user' } };
+  },
+  loginAdmin: (email, password) => {
+    const admin = DB.admins.find(a => a.email === email);
+    if (!admin || !checkPwd(password, admin.password)) return { ok: false, msg: 'Invalid admin credentials.' };
+    const token = makeJWT({ id: admin.id, role: 'admin', name: admin.name, email: admin.email });
+    return { ok: true, token, user: { id: admin.id, name: admin.name, email: admin.email, phone: admin.phone, role: 'admin' } };
+  },
+  getServices: (filter = '') => {
+    let svcs = DB.services.filter(s => s.available);
+    if (filter && filter !== 'all') svcs = svcs.filter(s => s.category === filter);
+    return { ok: true, data: svcs };
+  },
+  getService: (id) => {
+    const s = DB.services.find(s => s.id === id);
+    return s ? { ok: true, data: s } : { ok: false, msg: 'Service not found' };
+  },
+  createBooking: (userId, serviceId, { date, time, guests, notes }) => {
+    const service = DB.services.find(s => s.id === serviceId);
+    if (!service) return { ok: false, msg: 'Service not found' };
+    const booking = {
+      id: genId('b'), userId, serviceId,
+      serviceName: service.name, serviceEmoji: service.emoji,
+      date, time, guests: +guests,
+      total: service.price * +guests,
+      status: 'pending', ref: genRef(),
+      createdAt: new Date().toISOString().split('T')[0], notes: notes || ''
+    };
+    DB.bookings.push(booking);
+    return { ok: true, data: booking, msg: 'Booking created! Awaiting confirmation.' };
+  },
+  getUserBookings: (userId) => {
+    const bks = DB.bookings.filter(b => b.userId === userId).reverse().map(b => {
+      const svc = DB.services.find(s => s.id === b.serviceId);
+      return { ...b, serviceEmoji: svc?.emoji || '🏨', category: svc?.category };
+    });
+    return { ok: true, data: bks };
+  },
+  cancelBooking: (bookingId, userId) => {
+    const b = DB.bookings.find(b => b.id === bookingId && b.userId === userId);
+    if (!b) return { ok: false, msg: 'Booking not found' };
+    if (b.status === 'cancelled') return { ok: false, msg: 'Already cancelled' };
+    b.status = 'cancelled';
+    return { ok: true, msg: 'Booking cancelled successfully.' };
+  },
+  // Admin APIs
+  adminGetAllBookings: () => {
+    const data = DB.bookings.map(b => {
+      const u = [...DB.users, ...DB.admins].find(u => u.id === b.userId);
+      const s = DB.services.find(s => s.id === b.serviceId);
+      return { ...b, userName: u?.name || 'Unknown', userEmail: u?.email, serviceEmoji: s?.emoji || '🏨' };
+    }).reverse();
+    return { ok: true, data };
+  },
+  adminUpdateBooking: (id, status) => {
+    const b = DB.bookings.find(b => b.id === id);
+    if (!b) return { ok: false, msg: 'Booking not found' };
+    b.status = status;
+    return { ok: true, msg: `Booking ${status}` };
+  },
+  adminGetServices: () => ({ ok: true, data: DB.services }),
+  adminAddService: (data) => {
+    const svc = { id: genId('s'), ...data, rating: 4.5, reviews: 0, available: true, createdAt: new Date().toISOString().split('T')[0] };
+    DB.services.push(svc);
+    return { ok: true, data: svc, msg: 'Service added successfully.' };
+  },
+  adminUpdateService: (id, data) => {
+    const idx = DB.services.findIndex(s => s.id === id);
+    if (idx === -1) return { ok: false, msg: 'Not found' };
+    DB.services[idx] = { ...DB.services[idx], ...data };
+    return { ok: true, data: DB.services[idx], msg: 'Service updated.' };
+  },
+  adminDeleteService: (id) => {
+    DB.services = DB.services.filter(s => s.id !== id);
+    return { ok: true, msg: 'Service deleted.' };
+  },
+  adminGetUsers: () => ({ ok: true, data: DB.users }),
+  adminToggleUser: (id) => {
+    const u = DB.users.find(u => u.id === id);
+    if (!u) return { ok: false, msg: 'User not found' };
+    u.active = !u.active;
+    return { ok: true, msg: `User ${u.active ? 'activated' : 'deactivated'}.` };
+  },
+  adminStats: () => ({
+    ok: true,
+    data: {
+      totalUsers: DB.users.length,
+      totalServices: DB.services.filter(s => s.available).length,
+      totalBookings: DB.bookings.length,
+      totalRevenue: DB.bookings.filter(b => b.status === 'confirmed').reduce((s, b) => s + b.total, 0),
+      pending: DB.bookings.filter(b => b.status === 'pending').length,
+      confirmed: DB.bookings.filter(b => b.status === 'confirmed').length,
+      cancelled: DB.bookings.filter(b => b.status === 'cancelled').length,
+      rejected: DB.bookings.filter(b => b.status === 'rejected').length,
+    }
+  }),
+};
+
+// ══════════════════════════════════════
+//   CONTEXT
+// ══════════════════════════════════════
+const AppCtx = createContext(null);
+const useApp = () => useContext(AppCtx);
+
+// ══════════════════════════════════════
+//   HELPERS
+// ══════════════════════════════════════
+const fmtDate = (d) => d ? new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+const fmtINR = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+const statusBadge = (s) => {
+  const map = { confirmed: 'badge-green', pending: 'badge-amber', cancelled: 'badge-gray', rejected: 'badge-red' };
+  return map[s] || 'badge-gray';
+};
+const CATEGORIES = ['all', 'hotel', 'resort', 'adventure', 'tour', 'wellness'];
+const EMOJIS = { hotel: '🏨', resort: '🏖️', adventure: '⛰️', tour: '🏛️', wellness: '💆', default: '🏨' };
+const TIMES = ['06:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+
+// ══════════════════════════════════════
+//   TOAST COMPONENT
+// ══════════════════════════════════════
+function ToastContainer({ toasts }) {
+  return (
+    <div className="toast-container">
+      {toasts.map(t => (
+        <div key={t.id} className={`toast ${t.type}`}>
+          <span>{t.type === 'success' ? '✅' : t.type === 'error' ? '❌' : '⚠️'}</span>
+          {t.msg}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ══════════════════════════════════════
+//   NAVBAR
+// ══════════════════════════════════════
+function Navbar({ page, setPage, user, logout, darkMode, toggleDark }) {
+  const [mobOpen, setMobOpen] = useState(false);
+  const isAdmin = user?.role === 'admin';
+
+  const navItems = isAdmin
+    ? [{ key: 'admin', label: '⚡ Admin Panel', icon: '⚡' }]
+    : user
+      ? [
+          { key: 'home', label: 'Home', icon: '🏠' },
+          { key: 'services', label: 'Services', icon: '🧳' },
+          { key: 'history', label: 'My Bookings', icon: '📋' },
+        ]
+      : [
+          { key: 'home', label: 'Home', icon: '🏠' },
+          { key: 'services', label: 'Services', icon: '🧳' },
+        ];
+
+  const go = (p) => { setPage(p); setMobOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+  return (
+    <>
+      <nav className="navbar">
+        <div className="navbar-inner">
+          <div className="brand" onClick={() => go('home')}>
+            <div className="brand-icon">✈️</div>
+            YATRA<span>MATE</span>
+          </div>
+          <div className="nav-links">
+            {navItems.map(n => (
+              <button key={n.key} className={`nav-link ${page === n.key ? 'active' : ''}`} onClick={() => go(n.key)}>{n.label}</button>
+            ))}
+            <div className="nav-divider" />
+            <button className="dark-toggle" onClick={toggleDark}>{darkMode ? '☀️ Light' : '🌙 Dark'}</button>
+            {user ? (
+              <>
+                <div className="user-badge" onClick={() => go(isAdmin ? 'admin' : 'history')}>
+                  <div className="user-avatar">{user.name?.[0]?.toUpperCase()}</div>
+                  <span className="user-name">{user.name.split(' ')[0]}</span>
+                </div>
+                <button className="btn-outline btn-sm" onClick={logout}>Logout</button>
+              </>
+            ) : (
+              <>
+                <button className="btn-outline btn-sm" onClick={() => go('login')}>Login</button>
+                <button className="btn-primary btn-sm" onClick={() => go('signup')}>Sign Up</button>
+              </>
+            )}
+          </div>
+          <button className="mob-menu-btn" onClick={() => setMobOpen(true)}>☰</button>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer */}
+      <div className={`mob-drawer ${mobOpen ? 'open' : ''}`}>
+        <div className="mob-backdrop" onClick={() => setMobOpen(false)} />
+        <div className="mob-panel">
+          <button className="mob-close" onClick={() => setMobOpen(false)}>✕ Close</button>
+          {navItems.map(n => (
+            <button key={n.key} className={`mob-nav-link ${page === n.key ? 'active' : ''}`} onClick={() => go(n.key)}>
+              <span>{n.icon}</span>{n.label}
+            </button>
+          ))}
+          <div style={{ borderTop: 'var(--border)', margin: '8px 0', paddingTop: '8px' }}>
+            <button className="mob-nav-link" onClick={toggleDark}><span>{darkMode ? '☀️' : '🌙'}</span>{darkMode ? 'Light Mode' : 'Dark Mode'}</button>
+          </div>
+          {user ? (
+            <button className="mob-nav-link" onClick={() => { logout(); setMobOpen(false); }}><span>🚪</span>Logout</button>
+          ) : (
+            <>
+              <button className="mob-nav-link" onClick={() => go('login')}><span>🔑</span>Login</button>
+              <button className="mob-nav-link" onClick={() => go('signup')}><span>✨</span>Sign Up</button>
+              <button className="mob-nav-link" onClick={() => go('admin-login')}><span>⚡</span>Admin Login</button>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Bottom Tabs (mobile) */}
+      <div className="bottom-tabs">
+        <div className="tab-row">
+          {isAdmin ? (
+            <>
+              <button className={`tab-btn ${page === 'admin' ? 'active' : ''}`} onClick={() => go('admin')}>
+                <div className="tab-icon">⚡</div><div>Admin</div>
+              </button>
+              <button className="tab-btn" onClick={logout}>
+                <div className="tab-icon">🚪</div><div>Logout</div>
+              </button>
+            </>
+          ) : (
+            <>
+              <button className={`tab-btn ${page === 'home' ? 'active' : ''}`} onClick={() => go('home')}>
+                <div className="tab-icon">🏠</div><div>Home</div>
+              </button>
+              <button className={`tab-btn ${page === 'services' ? 'active' : ''}`} onClick={() => go('services')}>
+                <div className="tab-icon">🧳</div><div>Services</div>
+              </button>
+              {user ? (
+                <>
+                  <button className={`tab-btn ${page === 'history' ? 'active' : ''}`} onClick={() => go('history')}>
+                    <div className="tab-icon">📋</div><div>Bookings</div>
+                  </button>
+                  <button className="tab-btn" onClick={logout}>
+                    <div className="tab-icon">🚪</div><div>Logout</div>
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button className={`tab-btn ${page === 'login' ? 'active' : ''}`} onClick={() => go('login')}>
+                    <div className="tab-icon">🔑</div><div>Login</div>
+                  </button>
+                  <button className={`tab-btn ${page === 'signup' ? 'active' : ''}`} onClick={() => go('signup')}>
+                    <div className="tab-icon">✨</div><div>Sign Up</div>
+                  </button>
+                </>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ══════════════════════════════════════
+//   HOME PAGE
+// ══════════════════════════════════════
+function HomePage({ setPage }) {
+  const [services, setServices] = useState([]);
+  useEffect(() => {
+    const r = API.getServices();
+    if (r.ok) setServices(r.data.slice(0, 3));
+  }, []);
+
+  const FEATURES = [
+    { icon: '🔒', title: 'Secure Booking', desc: 'JWT-protected routes and bcrypt password hashing for your safety.' },
+    { icon: '📱', title: 'Mobile First', desc: 'Fully responsive on every device — phone, tablet, or laptop.' },
+    { icon: '⚡', title: 'Instant Confirmation', desc: 'Real-time booking confirmation with unique reference IDs.' },
+    { icon: '🗓️', title: 'Flexible Scheduling', desc: 'Choose your preferred date and time for any service.' },
+    { icon: '👑', title: 'Admin Dashboard', desc: 'Full-featured admin panel to manage services, bookings and users.' },
+    { icon: '🌙', title: 'Dark Mode', desc: 'Easy on the eyes — toggle between light and dark themes.' },
+  ];
+
+  return (
+    <div className="app-shell">
+      {/* HERO */}
+      <section className="hero">
+        <div className="hero-bg-circles">
+          <div className="hero-circle" style={{ width: 500, height: 500, top: -100, right: -100 }} />
+          <div className="hero-circle" style={{ width: 300, height: 300, bottom: 50, left: -80 }} />
+          <div className="hero-circle" style={{ width: 200, height: 200, top: '40%', left: '30%' }} />
+        </div>
+        <div className="hero-content container">
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 32, alignItems: 'center' }}>
+            <div>
+              <div className="hero-eyebrow">✈️ Your Ultimate Travel Companion</div>
+              <h1>Book Your Perfect<br /><em>Travel Experience</em></h1>
+              <p>Hotels, resorts, adventures, tours & wellness retreats — all in one place. Secure JWT auth, real-time management, and seamless booking.</p>
+              <div className="hero-ctas">
+                <button className="btn-hero-primary" onClick={() => setPage('services')}>Explore Services →</button>
+                <button className="btn-hero-outline" onClick={() => setPage('signup')}>Create Account</button>
+              </div>
+              <div className="hero-stats">
+                <div className="hero-stat"><div className="hero-stat-num">500+</div><div className="hero-stat-lbl">Services Available</div></div>
+                <div className="hero-stat"><div className="hero-stat-num">12K+</div><div className="hero-stat-lbl">Happy Travelers</div></div>
+                <div className="hero-stat"><div className="hero-stat-num">98%</div><div className="hero-stat-lbl">Satisfaction Rate</div></div>
+              </div>
+            </div>
+            {/* Search Card */}
+            <div className="search-card" style={{ display: 'none' }}>
+              {/* desktop only */}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES PREVIEW */}
+      <section className="section">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-eyebrow">Popular Services</div>
+            <div className="section-title">Featured <span style={{ color: 'var(--blue-600)' }}>Experiences</span></div>
+            <div className="section-subtitle">Handpicked services loved by thousands of travelers</div>
+          </div>
+          <div className="grid-3">
+            {services.map(s => (
+              <ServiceCard key={s.id} service={s} onBook={() => setPage('services')} />
+            ))}
+          </div>
+          <div style={{ textAlign: 'center', marginTop: 32 }}>
+            <button className="btn-primary" style={{ padding: '12px 32px', fontSize: '.95rem' }} onClick={() => setPage('services')}>
+              View All Services →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section className="section" style={{ background: 'var(--blue-50)' }}>
+        <div className="container">
+          <div className="section-header">
+            <div className="section-eyebrow">Why Choose Us</div>
+            <div className="section-title">Built with <span style={{ color: 'var(--blue-600)' }}>Modern Tech</span></div>
+          </div>
+          <div className="grid-3">
+            {FEATURES.map((f, i) => (
+              <div key={i} className="card" style={{ padding: 24 }}>
+                <div style={{ fontSize: '2rem', marginBottom: 14 }}>{f.icon}</div>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1rem', marginBottom: 8, color: 'var(--navy)' }}>{f.title}</div>
+                <div style={{ color: 'var(--gray-500)', fontSize: '.85rem', lineHeight: 1.6 }}>{f.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TECH STACK */}
+      <section className="section-sm">
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: 28 }}>
+            <div className="section-eyebrow">Tech Stack</div>
+            <div className="section-title" style={{ fontSize: '1.5rem' }}>React + Node.js + MongoDB</div>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap' }}>
+            {['⚛️ React', '🟢 Node.js', '🍃 MongoDB', '🔑 JWT Auth', '🔒 Bcrypt', '📱 Responsive'].map((t, i) => (
+              <div key={i} className="filter-chip active" style={{ fontSize: '.85rem', padding: '9px 18px' }}>{t}</div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section" style={{ background: 'linear-gradient(135deg, var(--blue-800), var(--blue-600))', color: 'white', textAlign: 'center' }}>
+        <div className="container">
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.6rem,4vw,2.2rem)', fontWeight: 800, marginBottom: 12 }}>Ready to Start Your Journey?</div>
+          <div style={{ color: 'var(--blue-100)', marginBottom: 28, maxWidth: 440, margin: '0 auto 28px' }}>Create your free account and book your first experience in minutes.</div>
+          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button className="btn-hero-primary" onClick={() => setPage('signup')}>Get Started Free</button>
+            <button className="btn-hero-outline" onClick={() => setPage('admin-login')}>Admin Login ⚡</button>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer style={{ background: 'var(--navy)', color: 'var(--gray-400)', textAlign: 'center', padding: '24px 16px', fontSize: '.8rem' }}>
+        <div style={{ fontFamily: 'var(--font-display)', color: 'white', fontWeight: 800, fontSize: '1.1rem', marginBottom: 6 }}>✈️ YATRA MATE</div>
+        <div>© 2026 Yatra Mate. Built with React • Node.js • MongoDB • JWT</div>
+      </footer>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════
+//   SERVICE CARD
+// ══════════════════════════════════════
+function ServiceCard({ service: s, onBook }) {
+  const { user, toast, setPage, setBookingService } = useApp();
+  const handleBook = () => {
+    if (!user) { toast('Please login to book services.', 'warning'); setPage('login'); return; }
+    setBookingService(s);
+    setPage('book');
+  };
+  return (
+    <div className="card">
+      <div className="card-img" style={{ background: `linear-gradient(135deg, var(--blue-50), var(--blue-100))` }}>
+        <div className="card-badge">{s.category}</div>
+        <span style={{ fontSize: '4rem' }}>{s.emoji}</span>
+      </div>
+      <div className="card-body">
+        <div className="card-category">{s.category}</div>
+        <div className="card-title">{s.name}</div>
+        <div className="card-desc">{s.description}</div>
+        <div style={{ display: 'flex', gap: 12, marginBottom: 14, fontSize: '.78rem', color: 'var(--gray-500)', flexWrap: 'wrap' }}>
+          <span>👥 Up to {s.capacity}</span>
+          {s.duration && <span>⏱️ {s.duration}</span>}
+          <span>⭐ {s.rating} ({s.reviews})</span>
+        </div>
+        <div className="card-footer">
+          <div>
+            <span className="card-price">{fmtINR(s.price)}</span>
+            <span className="card-price-lbl">{s.unit}</span>
+          </div>
+          <button className="btn-sm btn-blue" onClick={handleBook}>Book Now</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════
+//   SERVICES PAGE
+// ══════════════════════════════════════
+function ServicesPage() {
+  const [services, setServices] = useState([]);
+  const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    const r = API.getServices(filter);
+    let list = r.data || [];
+    if (search) list = list.filter(s => s.name.toLowerCase().includes(search.toLowerCase()) || s.description.toLowerCase().includes(search.toLowerCase()) || s.category.toLowerCase().includes(search.toLowerCase()));
+    setServices(list);
+  }, [filter, search]);
+
+  return (
+    <div className="page-wrap" style={{ paddingTop: 86, paddingBottom: 60 }}>
+      <div className="container">
+        <div style={{ marginBottom: 24 }}>
+          <div className="section-eyebrow">All Services</div>
+          <div className="section-title">Available <span style={{ color: 'var(--blue-600)' }}>Experiences</span></div>
+        </div>
+        <div className="filter-bar">
+          <div className="search-input-wrap">
+            <span className="search-icon">🔍</span>
+            <input className="search-input" placeholder="Search services..." value={search} onChange={e => setSearch(e.target.value)} />
+          </div>
+          {CATEGORIES.map(c => (
+            <button key={c} className={`filter-chip ${filter === c ? 'active' : ''}`} onClick={() => setFilter(c)}>
+              {c === 'all' ? '🌍 All' : EMOJIS[c] + ' ' + c.charAt(0).toUpperCase() + c.slice(1)}
+            </button>
+          ))}
+        </div>
+        {services.length === 0 ? (
+          <div className="empty-state">
+            <div className="empty-icon">🔍</div>
+            <div className="empty-title">No services found</div>
+            <div className="empty-desc">Try a different search or category filter.</div>
+            <button className="btn-sm btn-blue" onClick={() => { setSearch(''); setFilter('all'); }}>Clear Filters</button>
+          </div>
+        ) : (
+          <div className="grid-3">
+            {services.map(s => <ServiceCard key={s.id} service={s} />)}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════
+//   AUTH PAGES
+// ══════════════════════════════════════
+function AuthPage({ mode, setPage }) {
+  const { login, toast } = useApp();
+  const isSignup = mode === 'signup';
+  const isAdminLogin = mode === 'admin-login';
+  const isAdminSignup = mode === 'admin-signup';
+
+  const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', confirmPassword: '' });
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+
+  const set = (k, v) => { setForm(f => ({ ...f, [k]: v })); if (errors[k]) setErrors(e => ({ ...e, [k]: '' })); };
+
+  const validate = () => {
+    const e = {};
+    if ((isSignup || isAdminSignup) && !form.name.trim()) e.name = 'Name is required';
+    if (!form.email.trim() || !form.email.includes('@')) e.email = 'Valid email required';
+    if (!form.password || form.password.length < 6) e.password = 'Min 6 characters';
+    if ((isSignup || isAdminSignup) && form.password !== form.confirmPassword) e.confirmPassword = 'Passwords do not match';
+    if ((isSignup || isAdminSignup) && !form.phone.trim()) e.phone = 'Phone required';
+    return e;
+  };
+
+  const submit = () => {
+    const e = validate();
+    if (Object.keys(e).length) { setErrors(e); return; }
+    setLoading(true);
+    setTimeout(() => {
+      let r;
+      if (isSignup) r = API.register({ name: form.name, email: form.email, phone: form.phone, password: form.password });
+      else if (isAdminSignup) r = API.registerAdmin({ name: form.name, email: form.email, phone: form.phone, password: form.password });
+      else if (isAdminLogin) r = API.loginAdmin(form.email, form.password);
+      else r = API.login(form.email, form.password);
+
+      setLoading(false);
+      if (r.ok) {
+        login(r.user, r.token);
+        toast(`Welcome${r.user.name ? ', ' + r.user.name.split(' ')[0] : ''}! 👋`, 'success');
+        setPage(r.user.role === 'admin' ? 'admin' : 'home');
+      } else {
+        toast(r.msg, 'error');
+      }
+    }, 600);
+  };
+
+  const title = isSignup ? 'Create Account' : isAdminLogin ? 'Admin Login' : isAdminSignup ? 'Admin Sign Up' : 'Welcome Back';
+  const subtitle = isSignup ? 'Join thousands of happy travelers' : isAdminLogin ? 'Access the admin dashboard' : isAdminSignup ? 'Register as admin' : 'Sign in to your account';
+
+  return (
+    <div className="auth-page">
+      <div className="auth-card">
+        <div className="auth-logo">✈️ YATRA MATE</div>
+        <div className="auth-title">{title}</div>
+        <div className="auth-subtitle">{subtitle}</div>
+        {(isAdminLogin || isAdminSignup) && (
+          <div className="info-card" style={{ marginBottom: 18 }}>
+            <span className="info-icon">⚡</span>
+            <div className="info-text">
+              {isAdminLogin ? <>Default: <strong>admin@yatramate.com</strong> / <strong>admin123</strong></> : 'Create a new admin account with full dashboard access.'}
+            </div>
+          </div>
+        )}
+        <div className="auth-form">
+          {(isSignup || isAdminSignup) && (
+            <div className="form-group">
+              <div className="form-label">Full Name</div>
+              <input className={`form-control ${errors.name ? 'error' : ''}`} placeholder="Rahul Sharma" value={form.name} onChange={e => set('name', e.target.value)} />
+              {errors.name && <div style={{ color: 'var(--red)', fontSize: '.75rem' }}>{errors.name}</div>}
+            </div>
+          )}
+          <div className="form-group">
+            <div className="form-label">Email Address</div>
+            <input type="email" className={`form-control ${errors.email ? 'error' : ''}`} placeholder="you@example.com" value={form.email} onChange={e => set('email', e.target.value)} />
+            {errors.email && <div style={{ color: 'var(--red)', fontSize: '.75rem' }}>{errors.email}</div>}
+          </div>
+          {(isSignup || isAdminSignup) && (
+            <div className="form-group">
+              <div className="form-label">Phone Number</div>
+              <input type="tel" className={`form-control ${errors.phone ? 'error' : ''}`} placeholder="+91 98765 43210" value={form.phone} onChange={e => set('phone', e.target.value)} />
+              {errors.phone && <div style={{ color: 'var(--red)', fontSize: '.75rem' }}>{errors.phone}</div>}
+            </div>
+          )}
+          <div className="form-group">
+            <div className="form-label">Password</div>
+            <input type="password" className={`form-control ${errors.password ? 'error' : ''}`} placeholder="Min. 6 characters" value={form.password} onChange={e => set('password', e.target.value)} />
+            {errors.password && <div style={{ color: 'var(--red)', fontSize: '.75rem' }}>{errors.password}</div>}
+          </div>
+          {(isSignup || isAdminSignup) && (
+            <div className="form-group">
+              <div className="form-label">Confirm Password</div>
+              <input type="password" className={`form-control ${errors.confirmPassword ? 'error' : ''}`} placeholder="Repeat password" value={form.confirmPassword} onChange={e => set('confirmPassword', e.target.value)} />
+              {errors.confirmPassword && <div style={{ color: 'var(--red)', fontSize: '.75rem' }}>{errors.confirmPassword}</div>}
+            </div>
+          )}
+          <button className="btn-primary btn-full" onClick={submit} disabled={loading}
+            style={{ opacity: loading ? .7 : 1 }}>
+            {loading ? '⏳ Processing...' : isSignup || isAdminSignup ? 'Create Account' : 'Sign In'}
+          </button>
+        </div>
+        <div className="auth-divider"><div className="auth-divider-line" /><div className="auth-divider-text">OR</div><div className="auth-divider-line" /></div>
+        <div className="auth-footer">
+          {isSignup ? (<>Already have an account? <span className="auth-link" onClick={() => setPage('login')}>Login</span></>) :
+           isAdminLogin ? (<>New admin? <span className="auth-link" onClick={() => setPage('admin-signup')}>Register Admin</span> · <span className="auth-link" onClick={() => setPage('login')}>User Login</span></>) :
+           isAdminSignup ? (<>Already admin? <span className="auth-link" onClick={() => setPage('admin-login')}>Admin Login</span></>) :
+           (<>Don't have an account? <span className="auth-link" onClick={() => setPage('signup')}>Sign Up</span> · <span className="auth-link" onClick={() => setPage('admin-login')}>Admin Login</span></>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════
+//   BOOKING PAGE
+// ══════════════════════════════════════
+function BookingPage({ setPage }) {
+  const { user, bookingService, toast } = useApp();
+  const s = bookingService;
+  const [step, setStep] = useState(1);
+  const [form, setForm] = useState({ date: '', time: '14:00', guests: '1', notes: '' });
+  const [errors, setErrors] = useState({});
+  const [done, setDone] = useState(null);
+
+  if (!s) { setPage('services'); return null; }
+
+  const today = new Date().toISOString().split('T')[0];
+  const nights = form.date ? Math.max(1, 1) : 1;
+  const total = s.price * Math.max(1, +form.guests || 1);
+
+  const set = (k, v) => { setForm(f => ({ ...f, [k]: v })); setErrors(e => ({ ...e, [k]: '' })); };
+
+  const validateStep1 = () => {
+    const e = {};
+    if (!form.date) e.date = 'Date required';
+    if (form.date && form.date < today) e.date = 'Cannot select past dates';
+    if (!form.time) e.time = 'Time required';
+    if (!form.guests || +form.guests < 1) e.guests = 'At least 1 guest';
+    if (+form.guests > s.capacity) e.guests = `Max capacity: ${s.capacity}`;
+    return e;
+  };
+
+  const next = () => {
+    const e = validateStep1();
+    if (Object.keys(e).length) { setErrors(e); return; }
+    setStep(2);
+  };
+
+  const confirm = () => {
+    setStep(3);
+    const r = API.createBooking(user.id, s.id, form);
+    if (r.ok) {
+      setDone(r.data);
+      toast('🎉 Booking confirmed! Ref: ' + r.data.ref, 'success');
+    } else {
+      toast(r.msg, 'error');
+      setStep(2);
+    }
+  };
+
+  if (step === 3 && done) {
+    return (
+      <div className="page-wrap" style={{ paddingTop: 80, paddingBottom: 60 }}>
+        <div className="container" style={{ maxWidth: 520 }}>
+          <div className="card" style={{ padding: '40px 32px', textAlign: 'center' }}>
+            <div style={{ fontSize: '3rem', marginBottom: 14 }}>🎉</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 800, color: 'var(--navy)', marginBottom: 8 }}>Booking Confirmed!</div>
+            <div style={{ color: 'var(--gray-500)', fontSize: '.9rem', marginBottom: 24 }}>Your booking is under review. You'll receive a confirmation shortly.</div>
+            <div style={{ background: 'var(--blue-50)', border: '1.5px solid var(--blue-200)', borderRadius: 12, padding: 16, marginBottom: 20 }}>
+              <div style={{ color: 'var(--gray-400)', fontSize: '.72rem', fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase' }}>Booking Reference</div>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 800, color: 'var(--blue-700)', letterSpacing: 3 }}>{done.ref}</div>
+            </div>
+            <div style={{ textAlign: 'left', borderTop: '1px solid var(--gray-100)', paddingTop: 16 }}>
+              {[['Service', s.name], ['Date', fmtDate(form.date)], ['Time', form.time], ['Guests', form.guests], ['Total', fmtINR(total)]].map(([l, v]) => (
+                <div key={l} className="sum-row"><span className="sum-row-lbl">{l}</span><span className="sum-row-val">{v}</span></div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
+              <button className="btn-sm btn-blue-outline" style={{ flex: 1, padding: 11 }} onClick={() => setPage('services')}>More Services</button>
+              <button className="btn-sm btn-blue" style={{ flex: 1, padding: 11 }} onClick={() => setPage('history')}>My Bookings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="page-wrap" style={{ paddingTop: 80, paddingBottom: 60 }}>
+      <div className="container">
+        <div style={{ marginBottom: 24 }}>
+          <div className="section-eyebrow">Booking</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 800, color: 'var(--navy)' }}>{s.name}</div>
+        </div>
+
+        {/* Steps */}
+        <div className="steps" style={{ marginBottom: 28 }}>
+          {['Select Details', 'Review', 'Confirmed'].map((label, i) => {
+            const n = i + 1;
+            const st = n < step ? 'done' : n === step ? 'active' : 'upcoming';
+            return (
+              <React.Fragment key={label}>
+                <div className={`step ${st}`}>
+                  <div className="step-row">
+                    <div className="step-circle">{st === 'done' ? '✓' : n}</div>
+                    {i < 2 && <div className="step-line" />}
+                  </div>
+                  <div className="step-label">{label}</div>
+                </div>
+              </React.Fragment>
+            );
+          })}
+        </div>
+
+        <div className="booking-layout">
+          <div>
+            {step === 1 && (
+              <div className="card" style={{ padding: 24 }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1rem', marginBottom: 20, color: 'var(--navy)' }}>📅 Choose Date & Time</div>
+                <div className="search-grid">
+                  <div className="form-group">
+                    <div className="form-label">Date *</div>
+                    <input type="date" className={`form-control ${errors.date ? 'error' : ''}`} min={today} value={form.date} onChange={e => set('date', e.target.value)} />
+                    {errors.date && <div style={{ color: 'var(--red)', fontSize: '.75rem' }}>{errors.date}</div>}
+                  </div>
+                  <div className="form-group">
+                    <div className="form-label">Time *</div>
+                    <select className={`form-control ${errors.time ? 'error' : ''}`} value={form.time} onChange={e => set('time', e.target.value)}>
+                      {TIMES.map(t => <option key={t}>{t}</option>)}
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <div className="form-label">Number of Guests *</div>
+                    <select className={`form-control ${errors.guests ? 'error' : ''}`} value={form.guests} onChange={e => set('guests', e.target.value)}>
+                      {Array.from({ length: s.capacity }, (_, i) => i + 1).map(n => <option key={n}>{n}</option>)}
+                    </select>
+                    {errors.guests && <div style={{ color: 'var(--red)', fontSize: '.75rem' }}>{errors.guests}</div>}
+                  </div>
+                </div>
+                <div className="form-group" style={{ marginTop: 12 }}>
+                  <div className="form-label">Special Requests (optional)</div>
+                  <textarea className="form-control" rows={3} placeholder="Any special requests or notes..." value={form.notes} onChange={e => set('notes', e.target.value)} />
+                </div>
+                <button className="btn-primary btn-full" style={{ marginTop: 20 }} onClick={next}>Continue to Review →</button>
+              </div>
+            )}
+
+            {step === 2 && (
+              <div className="card" style={{ padding: 24 }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1rem', marginBottom: 20, color: 'var(--navy)' }}>📋 Review Your Booking</div>
+                <div style={{ display: 'flex', gap: 14, alignItems: 'center', padding: '14px', background: 'var(--blue-50)', borderRadius: 10, marginBottom: 18 }}>
+                  <span style={{ fontSize: '2.5rem' }}>{s.emoji}</span>
+                  <div>
+                    <div style={{ fontWeight: 800, color: 'var(--navy)' }}>{s.name}</div>
+                    <div style={{ color: 'var(--gray-500)', fontSize: '.82rem' }}>{s.category} · ⭐ {s.rating}</div>
+                  </div>
+                </div>
+                {[['Date', fmtDate(form.date)], ['Time', form.time], ['Guests', form.guests + ' person(s)'], ['Notes', form.notes || 'None']].map(([l, v]) => (
+                  <div key={l} className="sum-row"><span className="sum-row-lbl">{l}</span><span className="sum-row-val" style={{ maxWidth: 200, textAlign: 'right' }}>{v}</span></div>
+                ))}
+                <hr className="sum-divider" />
+                <div className="sum-row">
+                  <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800 }}>Total Amount</span>
+                  <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', fontWeight: 800, color: 'var(--blue-700)' }}>{fmtINR(total)}</span>
+                </div>
+                <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
+                  <button className="btn-sm btn-gray" style={{ flex: 0.5, padding: 12 }} onClick={() => setStep(1)}>← Back</button>
+                  <button className="btn-primary btn-full" style={{ flex: 1 }} onClick={confirm}>✅ Confirm Booking</button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Summary Sidebar */}
+          <div className="booking-summary">
+            <div className="sum-title">Booking Summary</div>
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 16 }}>
+              <span style={{ fontSize: '2.2rem' }}>{s.emoji}</span>
+              <div><div style={{ fontWeight: 800, fontSize: '.95rem', color: 'var(--navy)' }}>{s.name}</div><div style={{ color: 'var(--gray-400)', fontSize: '.78rem' }}>{s.category}</div></div>
+            </div>
+            <hr className="sum-divider" />
+            <div className="sum-row"><span className="sum-row-lbl">Rate</span><span className="sum-row-val">{fmtINR(s.price)}{s.unit}</span></div>
+            <div className="sum-row"><span className="sum-row-lbl">Guests</span><span className="sum-row-val">{form.guests || 1}</span></div>
+            <div className="sum-row"><span className="sum-row-lbl">Date</span><span className="sum-row-val">{form.date ? fmtDate(form.date) : '—'}</span></div>
+            <div className="sum-row"><span className="sum-row-lbl">Time</span><span className="sum-row-val">{form.time}</span></div>
+            <div className="sum-row"><span className="sum-row-lbl">Capacity</span><span className="sum-row-val">Up to {s.capacity}</span></div>
+            <hr className="sum-divider" />
+            <div className="sum-total"><span>Total</span><span className="sum-total-price">{fmtINR(total)}</span></div>
+            <div style={{ background: 'var(--blue-50)', borderRadius: 8, padding: 10, marginTop: 14, fontSize: '.78rem', color: 'var(--blue-800)' }}>
+              🔒 Secure booking via JWT-authenticated API
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════
+//   BOOKING HISTORY
+// ══════════════════════════════════════
+function HistoryPage() {
+  const { user, toast } = useApp();
+  const [bookings, setBookings] = useState([]);
+  const [filter, setFilter] = useState('all');
+  const [calView, setCalView] = useState(false);
+  const [calDate, setCalDate] = useState(new Date());
+
+  const load = () => {
+    const r = API.getUserBookings(user.id);
+    if (r.ok) setBookings(r.data);
+  };
+
+  useEffect(() => { load(); }, []);
+
+  const cancel = (id) => {
+    const r = API.cancelBooking(id, user.id);
+    if (r.ok) { toast(r.msg, 'success'); load(); }
+    else toast(r.msg, 'error');
+  };
+
+  const list = filter === 'all' ? bookings : bookings.filter(b => b.status === filter);
+
+  // Calendar logic
+  const year = calDate.getFullYear(), month = calDate.getMonth();
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const today = new Date().getDate();
+  const isToday = (d) => d === today && month === new Date().getMonth() && year === new Date().getFullYear();
+  const bookingDays = new Set(bookings.map(b => { const d = new Date(b.date); return d.getMonth() === month && d.getFullYear() === year ? d.getDate() : null; }).filter(Boolean));
+
+  return (
+    <div className="history-page">
+      <div className="container">
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
+          <div>
+            <div className="section-eyebrow">My Account</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 800, color: 'var(--navy)' }}>Booking History</div>
+          </div>
+          <button className={`btn-sm ${calView ? 'btn-blue' : 'btn-gray'}`} style={{ padding: '9px 16px' }} onClick={() => setCalView(!calView)}>
+            {calView ? '📋 List View' : '🗓️ Calendar View'}
+          </button>
+        </div>
+
+        {/* Stats */}
+        <div className="stats-grid" style={{ marginBottom: 20 }}>
+          {[
+            { label: 'Total Bookings', value: bookings.length, icon: '📋', cls: 'stat-icon-blue' },
+            { label: 'Confirmed', value: bookings.filter(b => b.status === 'confirmed').length, icon: '✅', cls: 'stat-icon-green' },
+            { label: 'Pending', value: bookings.filter(b => b.status === 'pending').length, icon: '⏳', cls: 'stat-icon-amber' },
+            { label: 'Total Spent', value: fmtINR(bookings.filter(b => b.status === 'confirmed').reduce((s, b) => s + b.total, 0)), icon: '💰', cls: 'stat-icon-green' },
+          ].map((s, i) => (
+            <div key={i} className="stat-card">
+              <div className="stat-card-top"><div className={`stat-card-icon ${s.cls}`}>{s.icon}</div></div>
+              <div className="stat-num" style={{ fontSize: '1.4rem' }}>{s.value}</div>
+              <div className="stat-label">{s.label}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Calendar View */}
+        {calView && (
+          <div className="card" style={{ padding: 24, marginBottom: 20 }}>
+            <div className="cal-nav">
+              <button className="cal-nav-btn" onClick={() => setCalDate(new Date(year, month - 1))}> ← </button>
+              <div className="cal-nav-title">{calDate.toLocaleString('en-IN', { month: 'long', year: 'numeric' })}</div>
+              <button className="cal-nav-btn" onClick={() => setCalDate(new Date(year, month + 1))}> → </button>
+            </div>
+            <div className="calendar-grid">
+              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => <div key={d} className="cal-day-hdr">{d}</div>)}
+              {Array.from({ length: firstDay }).map((_, i) => <div key={`e${i}`} className="cal-day other-month" />)}
+              {Array.from({ length: daysInMonth }, (_, i) => i + 1).map(d => (
+                <div key={d} className={`cal-day ${isToday(d) ? 'today' : ''} ${bookingDays.has(d) ? 'has-booking' : ''}`}>{d}</div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 16, marginTop: 12, fontSize: '.75rem', color: 'var(--gray-500)' }}>
+              <span>🔵 Today</span><span>• Has bookings</span>
+            </div>
+          </div>
+        )}
+
+        {/* Filter tabs */}
+        <div style={{ display: 'flex', gap: 6, marginBottom: 16, flexWrap: 'wrap' }}>
+          {['all', 'confirmed', 'pending', 'cancelled', 'rejected'].map(f => (
+            <button key={f} className={`filter-chip ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>
+              {f.charAt(0).toUpperCase() + f.slice(1)} {f === 'all' ? `(${bookings.length})` : `(${bookings.filter(b => b.status === f).length})`}
+            </button>
+          ))}
+        </div>
+
+        {list.length === 0 ? (
+          <div className="empty-state">
+            <div className="empty-icon">📭</div>
+            <div className="empty-title">No bookings here</div>
+            <div className="empty-desc">You don't have any {filter !== 'all' ? filter : ''} bookings yet.</div>
+          </div>
+        ) : (
+          list.map(b => (
+            <div key={b.id} className="bk-card">
+              <div className="bk-icon">{b.serviceEmoji || '🏨'}</div>
+              <div className="bk-info">
+                <div className="bk-name">{b.serviceName}</div>
+                <div className="bk-meta">📅 {fmtDate(b.date)} at {b.time} · 👥 {b.guests} guest(s){b.notes ? ` · 📝 "${b.notes}"` : ''}</div>
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <span className={`badge ${statusBadge(b.status)}`}>{b.status.toUpperCase()}</span>
+                  <span style={{ color: 'var(--gray-400)', fontSize: '.72rem' }}>Ref: {b.ref}</span>
+                  <span style={{ color: 'var(--gray-400)', fontSize: '.72rem' }}>Booked: {fmtDate(b.createdAt)}</span>
+                </div>
+              </div>
+              <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                <div className="bk-price">{fmtINR(b.total)}</div>
+                {(b.status === 'pending' || b.status === 'confirmed') && (
+                  <button className="btn-sm btn-red-outline" style={{ marginTop: 8 }} onClick={() => cancel(b.id)}>Cancel</button>
+                )}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════
+//   ADMIN PANEL
+// ══════════════════════════════════════
+function AdminPanel() {
+  const [tab, setTab] = useState('dashboard');
+  const TABS = [
+    { key: 'dashboard', icon: '📊', label: 'Dashboard' },
+    { key: 'bookings', icon: '📋', label: 'Bookings' },
+    { key: 'services', icon: '🧳', label: 'Services' },
+    { key: 'users', icon: '👥', label: 'Users' },
+  ];
+  return (
+    <div className="page-wrap">
+      <div className="admin-layout">
+        <div className="admin-sidebar">
+          <div className="sidebar-section-label">Admin Panel</div>
+          {TABS.map(t => (
+            <button key={t.key} className={`sidebar-link ${tab === t.key ? 'active' : ''}`} onClick={() => setTab(t.key)}>
+              <span className="sidebar-icon">{t.icon}</span>{t.label}
+            </button>
+          ))}
+        </div>
+        <div className="admin-main">
+          {tab === 'dashboard' && <AdminDashboard />}
+          {tab === 'bookings' && <AdminBookings />}
+          {tab === 'services' && <AdminServices />}
+          {tab === 'users' && <AdminUsers />}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AdminDashboard() {
+  const stats = API.adminStats().data;
+  const bookings = API.adminGetAllBookings().data.slice(0, 6);
+  const STAT_CARDS = [
+    { label: 'Total Users', value: stats.totalUsers, icon: '👥', cls: 'stat-icon-blue' },
+    { label: 'Services', value: stats.totalServices, icon: '🧳', cls: 'stat-icon-blue' },
+    { label: 'Total Bookings', value: stats.totalBookings, icon: '📋', cls: 'stat-icon-amber' },
+    { label: 'Revenue', value: fmtINR(stats.totalRevenue), icon: '💰', cls: 'stat-icon-green' },
+    { label: 'Pending', value: stats.pending, icon: '⏳', cls: 'stat-icon-amber' },
+    { label: 'Confirmed', value: stats.confirmed, icon: '✅', cls: 'stat-icon-green' },
+    { label: 'Cancelled', value: stats.cancelled, icon: '❌', cls: 'stat-icon-red' },
+    { label: 'Rejected', value: stats.rejected, icon: '🚫', cls: 'stat-icon-red' },
+  ];
+  return (
+    <div>
+      <div className="dash-header">
+        <div className="dash-title">Admin Dashboard ⚡</div>
+        <div className="dash-sub">Welcome back! Here's what's happening on Yatra Mate.</div>
+      </div>
+      <div className="stats-grid">{STAT_CARDS.map((s, i) => (
+        <div key={i} className="stat-card">
+          <div className="stat-card-top"><div className={`stat-card-icon ${s.cls}`}>{s.icon}</div></div>
+          <div className="stat-num" style={{ fontSize: '1.5rem' }}>{s.value}</div>
+          <div className="stat-label">{s.label}</div>
+        </div>
+      ))}</div>
+      <div className="table-card">
+        <div className="table-card-header"><div className="table-card-title">Recent Bookings</div></div>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Ref</th><th>User</th><th>Service</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              {bookings.map(b => (
+                <tr key={b.id}>
+                  <td><span style={{ fontFamily: 'monospace', color: 'var(--blue-600)', fontWeight: 700 }}>{b.ref}</span></td>
+                  <td><div className="td-bold">{b.userName}</div><div style={{ fontSize: '.75rem', color: 'var(--gray-400)' }}>{b.userEmail}</div></td>
+                  <td>{b.serviceEmoji} {b.serviceName}</td>
+                  <td>{fmtDate(b.date)}</td>
+                  <td className="td-bold">{fmtINR(b.total)}</td>
+                  <td><span className={`badge ${statusBadge(b.status)}`}>{b.status}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AdminBookings() {
+  const { toast } = useApp();
+  const [bookings, setBookings] = useState([]);
+  const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
+
+  const load = () => setBookings(API.adminGetAllBookings().data);
+  useEffect(() => { load(); }, []);
+
+  const update = (id, status) => {
+    const r = API.adminUpdateBooking(id, status);
+    if (r.ok) { toast(r.msg, 'success'); load(); }
+    else toast(r.msg, 'error');
+  };
+
+  let list = filter === 'all' ? bookings : bookings.filter(b => b.status === filter);
+  if (search) list = list.filter(b => b.ref?.toLowerCase().includes(search.toLowerCase()) || b.userName?.toLowerCase().includes(search.toLowerCase()) || b.serviceName?.toLowerCase().includes(search.toLowerCase()));
+
+  return (
+    <div>
+      <div className="dash-header"><div className="dash-title">Manage Bookings</div></div>
+      <div className="filter-bar">
+        <div className="search-input-wrap">
+          <span className="search-icon">🔍</span>
+          <input className="search-input" placeholder="Search by ref, user, service..." value={search} onChange={e => setSearch(e.target.value)} />
+        </div>
+        {['all', 'pending', 'confirmed', 'rejected', 'cancelled'].map(f => (
+          <button key={f} className={`filter-chip ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>{f.charAt(0).toUpperCase() + f.slice(1)}</button>
+        ))}
+      </div>
+      <div className="table-card">
+        <div className="table-card-header"><div className="table-card-title">All Bookings ({list.length})</div></div>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Ref</th><th>User</th><th>Service</th><th>Date / Time</th><th>Guests</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              {list.length === 0 && <tr><td colSpan={8} style={{ textAlign: 'center', padding: 32, color: 'var(--gray-400)' }}>No bookings found</td></tr>}
+              {list.map(b => (
+                <tr key={b.id}>
+                  <td><span style={{ fontFamily: 'monospace', color: 'var(--blue-600)', fontWeight: 700, fontSize: '.82rem' }}>{b.ref}</span></td>
+                  <td><div className="td-bold" style={{ fontSize: '.85rem' }}>{b.userName}</div><div style={{ fontSize: '.72rem', color: 'var(--gray-400)' }}>{b.userEmail}</div></td>
+                  <td style={{ fontSize: '.85rem' }}>{b.serviceEmoji} {b.serviceName}</td>
+                  <td style={{ fontSize: '.82rem' }}>{fmtDate(b.date)}<br />{b.time}</td>
+                  <td style={{ textAlign: 'center' }}>{b.guests}</td>
+                  <td className="td-bold">{fmtINR(b.total)}</td>
+                  <td><span className={`badge ${statusBadge(b.status)}`}>{b.status}</span></td>
+                  <td>
+                    <div className="action-btns">
+                      {b.status === 'pending' && <>
+                        <button className="btn-sm btn-green" onClick={() => update(b.id, 'confirmed')}>✅</button>
+                        <button className="btn-sm btn-red" onClick={() => update(b.id, 'rejected')}>❌</button>
+                      </>}
+                      {b.status === 'confirmed' && <button className="btn-sm btn-red-outline" onClick={() => update(b.id, 'cancelled')}>Cancel</button>}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AdminServices() {
+  const { toast } = useApp();
+  const [services, setServices] = useState([]);
+  const [modal, setModal] = useState(null); // null | 'add' | serviceObj
+  const [form, setForm] = useState({ name: '', category: 'hotel', price: '', unit: '/night', description: '', capacity: '2', duration: '', emoji: '🏨' });
+  const [loading, setLoading] = useState(false);
+
+  const load = () => setServices(API.adminGetServices().data);
+  useEffect(() => { load(); }, []);
+
+  const openAdd = () => { setForm({ name: '', category: 'hotel', price: '', unit: '/night', description: '', capacity: '2', duration: '', emoji: '🏨' }); setModal('add'); };
+  const openEdit = (s) => { setForm({ name: s.name, category: s.category, price: String(s.price), unit: s.unit, description: s.description, capacity: String(s.capacity), duration: s.duration || '', emoji: s.emoji }); setModal(s); };
+
+  const save = () => {
+    if (!form.name || !form.price) { toast('Name and price are required.', 'error'); return; }
+    setLoading(true);
+    setTimeout(() => {
+      let r;
+      if (modal === 'add') r = API.adminAddService({ ...form, price: +form.price, capacity: +form.capacity });
+      else r = API.adminUpdateService(modal.id, { ...form, price: +form.price, capacity: +form.capacity });
+      setLoading(false);
+      if (r.ok) { toast(r.msg, 'success'); load(); setModal(null); }
+      else toast(r.msg, 'error');
+    }, 400);
+  };
+
+  const del = (id) => {
+    if (!confirm('Delete this service?')) return;
+    const r = API.adminDeleteService(id);
+    if (r.ok) { toast(r.msg, 'success'); load(); }
+  };
+
+  const toggle = (id, available) => {
+    API.adminUpdateService(id, { available: !available });
+    toast(`Service ${!available ? 'enabled' : 'disabled'}`, 'success');
+    load();
+  };
+
+  return (
+    <div>
+      <div className="dash-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
+        <div><div className="dash-title">Manage Services</div><div className="dash-sub">{services.length} services total</div></div>
+        <button className="btn-primary btn-sm" style={{ padding: '10px 18px' }} onClick={openAdd}>+ Add Service</button>
+      </div>
+      <div className="table-card">
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Service</th><th>Category</th><th>Price</th><th>Capacity</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              {services.map(s => (
+                <tr key={s.id}>
+                  <td><div style={{ display: 'flex', gap: 10, alignItems: 'center' }}><span style={{ fontSize: '1.5rem' }}>{s.emoji}</span><div><div className="td-bold" style={{ fontSize: '.88rem' }}>{s.name}</div><div style={{ fontSize: '.72rem', color: 'var(--gray-400)' }}>{s.id}</div></div></div></td>
+                  <td><span className="badge badge-blue">{s.category}</span></td>
+                  <td className="td-bold">{fmtINR(s.price)}<span style={{ color: 'var(--gray-400)', fontWeight: 400, fontSize: '.78rem' }}>{s.unit}</span></td>
+                  <td style={{ textAlign: 'center' }}>{s.capacity}</td>
+                  <td>⭐ {s.rating} <span style={{ color: 'var(--gray-400)', fontSize: '.75rem' }}>({s.reviews})</span></td>
+                  <td><span className={`badge ${s.available ? 'badge-green' : 'badge-gray'}`}>{s.available ? 'Active' : 'Disabled'}</span></td>
+                  <td>
+                    <div className="action-btns">
+                      <button className="btn-sm btn-blue-outline" onClick={() => openEdit(s)}>✏️</button>
+                      <button className="btn-sm btn-gray" onClick={() => toggle(s.id, s.available)}>{s.available ? '🚫' : '✅'}</button>
+                      <button className="btn-sm btn-red-outline" onClick={() => del(s.id)}>🗑️</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Service Modal */}
+      {modal && (
+        <div className="modal-overlay" onClick={e => e.target.classList.contains('modal-overlay') && setModal(null)}>
+          <div className="modal-box">
+            <div className="modal-pull" />
+            <div className="modal-header">
+              <div className="modal-title">{modal === 'add' ? '➕ Add New Service' : '✏️ Edit Service'}</div>
+              <button className="modal-close" onClick={() => setModal(null)}>✕</button>
+            </div>
+            <div className="modal-body">
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+                <div className="form-group full"><div className="form-label">Service Name *</div><input className="form-control" placeholder="e.g. Beach Resort Villa" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} /></div>
+                <div className="form-group"><div className="form-label">Category</div>
+                  <select className="form-control" value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))}>
+                    {['hotel', 'resort', 'adventure', 'tour', 'wellness'].map(c => <option key={c}>{c}</option>)}
+                  </select>
+                </div>
+                <div className="form-group"><div className="form-label">Emoji</div><input className="form-control" value={form.emoji} onChange={e => setForm(f => ({ ...f, emoji: e.target.value }))} placeholder="🏨" /></div>
+                <div className="form-group"><div className="form-label">Price (₹) *</div><input type="number" className="form-control" value={form.price} onChange={e => setForm(f => ({ ...f, price: e.target.value }))} /></div>
+                <div className="form-group"><div className="form-label">Price Unit</div><select className="form-control" value={form.unit} onChange={e => setForm(f => ({ ...f, unit: e.target.value }))}>{['/night', '/person', '/day', '/session'].map(u => <option key={u}>{u}</option>)}</select></div>
+                <div className="form-group"><div className="form-label">Max Capacity</div><input type="number" className="form-control" value={form.capacity} onChange={e => setForm(f => ({ ...f, capacity: e.target.value }))} /></div>
+                <div className="form-group"><div className="form-label">Duration (optional)</div><input className="form-control" placeholder="e.g. 2 days" value={form.duration} onChange={e => setForm(f => ({ ...f, duration: e.target.value }))} /></div>
+                <div className="form-group full"><div className="form-label">Description</div><textarea className="form-control" rows={3} value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} /></div>
+              </div>
+              <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
+                <button className="btn-sm btn-gray" style={{ flex: 0.5, padding: 12 }} onClick={() => setModal(null)}>Cancel</button>
+                <button className="btn-primary btn-full" style={{ flex: 1 }} onClick={save} disabled={loading}>{loading ? '⏳ Saving...' : modal === 'add' ? '✅ Add Service' : '✅ Save Changes'}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AdminUsers() {
+  const { toast } = useApp();
+  const [users, setUsers] = useState([]);
+  const [search, setSearch] = useState('');
+
+  const load = () => setUsers(API.adminGetUsers().data);
+  useEffect(() => { load(); }, []);
+
+  const toggle = (id) => {
+    const r = API.adminToggleUser(id);
+    if (r.ok) { toast(r.msg, 'success'); load(); }
+    else toast(r.msg, 'error');
+  };
+
+  const list = search ? users.filter(u => u.name.toLowerCase().includes(search.toLowerCase()) || u.email.toLowerCase().includes(search.toLowerCase())) : users;
+
+  return (
+    <div>
+      <div className="dash-header">
+        <div className="dash-title">Manage Users</div>
+        <div className="dash-sub">{users.length} registered users</div>
+      </div>
+      <div className="filter-bar">
+        <div className="search-input-wrap">
+          <span className="search-icon">🔍</span>
+          <input className="search-input" placeholder="Search by name or email..." value={search} onChange={e => setSearch(e.target.value)} />
+        </div>
+      </div>
+      <div className="table-card">
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>User</th><th>Phone</th><th>Bookings</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              {list.map(u => {
+                const bkCount = DB.bookings.filter(b => b.userId === u.id).length;
+                return (
+                  <tr key={u.id}>
+                    <td>
+                      <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+                        <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--blue-100)', color: 'var(--blue-700)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '.82rem', flexShrink: 0 }}>{u.name[0]}</div>
+                        <div><div className="td-bold" style={{ fontSize: '.88rem' }}>{u.name}</div><div style={{ fontSize: '.72rem', color: 'var(--gray-400)' }}>{u.email}</div></div>
+                      </div>
+                    </td>
+                    <td style={{ fontSize: '.85rem' }}>{u.phone || '—'}</td>
+                    <td style={{ textAlign: 'center' }}><span className="badge badge-blue">{bkCount}</span></td>
+                    <td style={{ fontSize: '.82rem' }}>{fmtDate(u.createdAt)}</td>
+                    <td><span className={`badge ${u.active ? 'badge-green' : 'badge-red'}`}>{u.active ? 'Active' : 'Inactive'}</span></td>
+                    <td>
+                      <button className={`btn-sm ${u.active ? 'btn-red-outline' : 'btn-green'}`} onClick={() => toggle(u.id)}>
+                        {u.active ? '🚫 Deactivate' : '✅ Activate'}
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════
+//   MAIN APP
+// ══════════════════════════════════════
+function App() {
+  const [page, setPage] = useState('home');
+  const [user, setUser] = useState(null);
+  const [token, setToken] = useState(null);
+  const [bookingService, setBookingService] = useState(null);
+  const [darkMode, setDarkMode] = useState(false);
+  const [toasts, setToasts] = useState([]);
+
+  // Restore session
+  useEffect(() => {
+    try {
+      const t = localStorage.getItem('ym_token');
+      const u = localStorage.getItem('ym_user');
+      if (t && u) {
+        const decoded = verifyJWT(t);
+        if (decoded) { setToken(t); setUser(JSON.parse(u)); }
+        else { localStorage.removeItem('ym_token'); localStorage.removeItem('ym_user'); }
+      }
+      const dm = localStorage.getItem('ym_dark');
+      if (dm === '1') { setDarkMode(true); document.body.classList.add('dark'); }
+    } catch {}
+  }, []);
+
+  const login = (u, t) => {
+    setUser(u); setToken(t);
+    localStorage.setItem('ym_token', t);
+    localStorage.setItem('ym_user', JSON.stringify(u));
+  };
+  const logout = () => {
+    setUser(null); setToken(null);
+    localStorage.removeItem('ym_token'); localStorage.removeItem('ym_user');
+    setPage('home');
+    addToast('Logged out successfully.', 'success');
+  };
+  const toggleDark = () => {
+    setDarkMode(d => {
+      const nd = !d;
+      document.body.classList.toggle('dark', nd);
+      localStorage.setItem('ym_dark', nd ? '1' : '0');
+      return nd;
+    });
+  };
+
+  const addToast = useCallback((msg, type = 'success') => {
+    const id = Date.now();
+    setToasts(t => [...t, { id, msg, type }]);
+    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3500);
+  }, []);
+
+  const goPage = (p) => {
+    if ((p === 'history' || p === 'book') && !user) { addToast('Please login first.', 'warning'); setPage('login'); return; }
+    if (p === 'admin' && user?.role !== 'admin') { setPage('admin-login'); return; }
+    setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const ctx = {
+    user, token, login, logout, toast: addToast,
+    page, setPage: goPage,
+    bookingService, setBookingService,
+    darkMode, toggleDark
+  };
+
+  return (
+    <AppCtx.Provider value={ctx}>
+      <div className="app-shell">
+        <Navbar page={page} setPage={goPage} user={user} logout={logout} darkMode={darkMode} toggleDark={toggleDark} />
+        <div className="page-wrap" style={{ paddingTop: 0 }}>
+          {page === 'home'         && <HomePage setPage={goPage} />}
+          {page === 'services'     && <ServicesPage />}
+          {page === 'login'        && <AuthPage mode="login" setPage={goPage} />}
+          {page === 'signup'       && <AuthPage mode="signup" setPage={goPage} />}
+          {page === 'admin-login'  && <AuthPage mode="admin-login" setPage={goPage} />}
+          {page === 'admin-signup' && <AuthPage mode="admin-signup" setPage={goPage} />}
+          {page === 'book'         && <BookingPage setPage={goPage} />}
+          {page === 'history'      && <HistoryPage />}
+          {page === 'admin'        && user?.role === 'admin' && <AdminPanel />}
+          {page === 'admin'        && user?.role !== 'admin' && <AuthPage mode="admin-login" setPage={goPage} />}
+        </div>
+        <ToastContainer toasts={toasts} />
+      </div>
+    </AppCtx.Provider>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
